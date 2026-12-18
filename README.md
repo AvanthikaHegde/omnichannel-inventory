@@ -18,6 +18,8 @@ abandoned carts for hours.
 - An exact, time-bounded search chooses the fewest shipments, then the shortest
   distance, while leaving each store's safety stock untouched.
 
+Based on a problem statement given by Aptos.The design and implementation are my own.
+
 ## Results
 
 | Check | Result |
