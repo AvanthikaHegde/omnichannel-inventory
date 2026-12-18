@@ -50,8 +50,8 @@ abandoned carts for hours.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/AvanthikaHegde/omnichannel-inventory-aptos.git
-cd omnichannel-inventory-aptos
+git clone https://github.com/AvanthikaHegde/omnichannel-inventory.git
+cd omnichannel-inventory
 ```
 
 ### 2. Start the application
@@ -117,8 +117,8 @@ These steps use AWS EC2.
    ssh ubuntu@<ec2-public-ip>
    curl -fsSL https://get.docker.com | sudo sh
    sudo usermod -aG docker $USER && newgrp docker
-   git clone https://github.com/AvanthikaHegde/omnichannel-inventory-aptos.git
-   cd omnichannel-inventory-aptos
+   git clone https://github.com/AvanthikaHegde/omnichannel-inventory.git
+   cd omnichannel-inventory
    docker compose up -d --build --wait
    ```
 3. **Check it from your machine:**
@@ -182,7 +182,7 @@ pytest tests -q
   point of failure; there is no standby or automatic failover.
 - **Very popular items queue on a single row.** Every reservation of one item at
   one node waits on the same row lock. It stays correct, but caps throughput for
-  extremely hot SKUs. Hot-SKU sharding (Level 3) was left out on purpose.
+  extremely hot SKUs. Hot-SKU sharding was left out on purpose.
 - **Unresolved payments need manual follow-up.** If a payment can't be confirmed
   or voided within 90 s, stock is released and the order is flagged
   `payment_unresolved_refund_required`; nothing issues the refund automatically.
@@ -197,7 +197,7 @@ pytest tests -q
 ## Project structure
 
 ```
-omnichannel-inventory-aptos/
+omnichannel-inventory/
 ├── src/omni_inventory/       application code
 │   ├── allocation/           node selection and its explanation
 │   ├── inventory/            stock holds, releases and the reserve flow

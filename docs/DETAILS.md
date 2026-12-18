@@ -135,12 +135,11 @@ Also make sure that:
 ### Step 1. Get the code
 
 ```bash
-git clone https://github.com/AvanthikaHegde/omnichannel-inventory-aptos.git
-cd omnichannel-inventory-aptos
+git clone https://github.com/AvanthikaHegde/omnichannel-inventory.git
+cd omnichannel-inventory
 ```
 
-Or unzip the submitted archive and open a terminal **inside the unzipped folder**,
-the one that contains `docker-compose.yml`. Every command below runs from there.
+Every command below runs from this folder, the one that contains `docker-compose.yml`.
 
 ### Step 2. Start the system
 
@@ -442,7 +441,7 @@ You can also skip the reservation step and send `lines` + `ship_to` straight to 
 
 | In scope (built and tested) | Deliberately left out | Why it was left out |
 |---|---|---|
-| Reserve with expiry, zero oversell on two replicas | **Hot-SKU sharded counters** (Level 3) | Time-boxed; correctness of the hard core came first. Plan in [With another week](#17-with-another-week) |
+| Reserve with expiry, zero oversell on two replicas | **Hot-SKU sharded counters** | Time-boxed; correctness of the hard core came first. Plan in [With another week](#17-with-another-week) |
 | Checkout saga with undo, crash recovery | **Automatic refunds** | The order is flagged instead; refunds need an outbox and real provider semantics |
 | Payment "unknown" handling | **Authentication and rate limiting** | Not part of the brief; would sit in front of the API |
 | Idempotency on every write | **A real payment provider** | The brief asks for a mock with set failure rates |
@@ -457,7 +456,7 @@ You can also skip the reservation step and send `lines` + `ship_to` straight to 
 - **Nodes are fixed at reservation time.** If closer stock frees up before checkout, the order isn't re-planned.
 - **Orders are planned one at a time.** Planning many orders together could reduce splits across all of them.
 - **Distance is a straight line** between coordinates, not road distance or real shipping cost.
-- **Very popular items queue on a single row.** Every reservation of one item at one node waits on the same row lock. It stays correct, but caps throughput for extremely hot SKUs. (Hot-SKU sharding was a Level 3 item, left out on purpose.)
+- **Very popular items queue on a single row.** Every reservation of one item at one node waits on the same row lock. It stays correct, but caps throughput for extremely hot SKUs. (Hot-SKU sharding would ease this, but was left out on purpose.)
 - **The mock payment provider keeps its state in memory**, so restarting it forgets past charges.
 - **No authentication or rate limiting** on the API.
 - **Idempotency records are never cleaned up**; a production system would expire them after a few days.
@@ -916,7 +915,7 @@ curl -X POST localhost:9000/control -H "Content-Type: application/json" -d '{"fo
 ## 16. Project layout
 
 ```
-omnichannel-inventory-aptos/
+omnichannel-inventory/
 ├── src/
 │   └── omni_inventory/                the engine
 │       ├── allocation/
